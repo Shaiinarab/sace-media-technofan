@@ -1,0 +1,228 @@
+@font-face{font-family:'Vazirmatn';src:url('vazirmatn-arabic.woff2') format('woff2');font-weight:100 900;font-display:swap;}
+@font-face{font-family:'Vazirmatn';src:url('vazirmatn-latin.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;}
+/* تقویم برنامهٔ زند — توکن‌ها و چیدمان. RTL، کاغذی، بدون وابستگی بیرونی. */
+
+:root {
+  --paper: #faf6ec;
+  --card: #fffdf7;
+  --ink: #12312f;
+  --ink-2: #3c4f4a;
+  --muted: #77837a;
+  --line: #ded6c4;
+  --accent: #0e6e5e;
+  --accent-soft: #e2efe9;
+  --gate: #a8431b;
+  --gate-soft: #f7e5dc;
+  --frozen: #8d968f;
+  --frozen-soft: #ece9e0;
+  --radius: 14px;
+  --shadow: 0 1px 0 var(--line), 0 12px 28px -22px rgba(18, 49, 47, 0.5);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Vazirmatn', 'Vazirmatn FD', 'Segoe UI', Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+  font-feature-settings: 'ss01';
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+code {
+  font-family: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  font-size: 0.86em;
+  background: var(--frozen-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* ---------- سربرگ ---------- */
+
+.masthead { border-bottom: 1px solid var(--line); background: var(--card); }
+.masthead .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; padding-block: 18px; }
+.brand {
+  font-weight: 800; letter-spacing: -0.01em; font-size: 17px;
+  display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none;
+}
+.brand i {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: var(--paper);
+  display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700;
+}
+.masthead nav { margin-inline-start: auto; display: flex; gap: 16px; font-size: 13px; flex-wrap: wrap; }
+.masthead nav a { color: var(--ink-2); text-decoration: none; }
+.masthead nav a:hover { color: var(--accent); }
+
+/* ---------- قهرمان ---------- */
+
+.hero { padding: 40px 0 26px; }
+.hero h1 { font-size: clamp(26px, 4.6vw, 40px); line-height: 1.3; margin: 0 0 12px; letter-spacing: -0.02em; font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p { max-width: 62ch; color: var(--ink-2); margin: 0; }
+.hero .rule-line {
+  margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--muted);
+}
+
+.chip {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 11.5px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  white-space: nowrap;
+}
+.chip.gate { border-color: #e0b9a6; background: var(--gate-soft); color: var(--gate); }
+.chip.tech { border-color: #a8cec3; background: var(--accent-soft); color: var(--accent); }
+.chip.frozen { border-color: #cdd1cb; background: var(--frozen-soft); color: var(--frozen); }
+.chip.tentative { border-style: dashed; }
+
+/* ---------- نوار فصل ---------- */
+
+.season { display: flex; gap: 4px; margin: 6px 0 10px; }
+.seg {
+  flex: 1 1 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); padding: 10px 8px; text-align: start; cursor: pointer;
+  font: inherit; color: inherit; transition: border-color .15s, transform .15s, background .15s;
+  display: grid; gap: 2px; align-content: start;
+}
+.seg:hover { border-color: var(--accent); transform: translateY(-1px); }
+.seg[aria-pressed='true'] { border-color: var(--ink); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--ink); }
+.seg .seg-id { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+.seg .seg-fa { font-weight: 700; font-size: 13.5px; line-height: 1.4; }
+.seg .seg-days { font-size: 11.5px; color: var(--muted); }
+.seg[data-kind='frozen'] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(18, 49, 47, .05) 5px 6px);
+  color: var(--frozen);
+}
+.seg[data-kind='frozen'][aria-pressed='true'] { background-color: var(--frozen-soft); }
+
+.status {
+  font-size: 13px; color: var(--ink-2); margin: 0 0 26px;
+  padding: 10px 14px; border-inline-start: 3px solid var(--accent); background: var(--card);
+  border-radius: 0 10px 10px 0;
+}
+.status strong { color: var(--ink); }
+
+/* ---------- بخش‌ها ---------- */
+
+section { padding: 26px 0; border-top: 1px solid var(--line); }
+section > .wrap > header { margin-bottom: 18px; }
+.eyebrow { font-size: 11px; letter-spacing: .16em; color: var(--muted); margin: 0 0 4px; text-transform: uppercase; }
+h2 { font-size: 21px; margin: 0; letter-spacing: -0.01em; }
+h2 + p { margin: 6px 0 0; color: var(--ink-2); max-width: 70ch; }
+
+/* ---------- ماه‌ها ---------- */
+
+.months { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.month { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 12px 12px 14px; box-shadow: var(--shadow); }
+.month h3 { margin: 0 0 8px; font-size: 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.month h3 span { font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.mgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.mgrid .wh { font-size: 10px; color: var(--muted); text-align: center; padding-bottom: 2px; }
+.day {
+  position: relative; aspect-ratio: 1; display: grid; place-items: center;
+  border-radius: 7px; font-size: 12px; color: var(--ink-2); border: 1px solid transparent;
+}
+.day.is-frozen {
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgba(18, 49, 47, .06) 3px 4px);
+  color: var(--frozen);
+}
+.day.is-out { opacity: .3; }
+.day.has-ev { background: var(--accent-soft); color: var(--ink); font-weight: 700; border-color: #a8cec3; }
+.day.is-gate { background: var(--gate-soft); color: var(--gate); border-color: #e0b9a6; }
+.day.is-frozen.has-ev { background-color: var(--frozen-soft); }
+.day.is-today { outline: 2px solid var(--ink); outline-offset: 1px; font-weight: 800; }
+.day .dot { position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.day.is-gate .dot { background: var(--gate); }
+.day.has-ev .dot { background: var(--accent); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 4px; border: 1px solid var(--line); }
+.legend i.normal { background: var(--card); }
+.legend i.frozen { background: repeating-linear-gradient(135deg, var(--frozen-soft) 0 3px, #dfe2dc 3px 4px); }
+.legend i.ev { background: var(--accent-soft); border-color: #a8cec3; }
+.legend i.gate { background: var(--gate-soft); border-color: #e0b9a6; }
+
+/* ---------- پنل جزئیات ---------- */
+
+.panel {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+  padding: 18px 20px; box-shadow: var(--shadow); min-height: 150px;
+}
+.panel.htmx-request { opacity: .45; transition: opacity .2s; }
+.panel .p-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; border-bottom: 1px dashed var(--line); padding-bottom: 10px; }
+.panel .p-head h3 { margin: 0; font-size: 17px; }
+.panel .p-range { margin: 0; font-size: 12.5px; color: var(--muted); }
+.panel .p-note { color: var(--ink-2); margin: 12px 0; }
+.panel .p-rule {
+  margin: 12px 0 0; font-size: 13px; background: var(--paper); border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--ink); border-radius: 0 8px 8px 0; padding: 9px 12px;
+}
+.panel ul { margin: 0; padding: 0; list-style: none; }
+.panel li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.panel li:last-child { border-bottom: 0; }
+.panel li .when { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.panel .empty { color: var(--muted); font-size: 13.5px; margin: 10px 0; }
+
+/* ---------- جدول زمانی ---------- */
+
+.tl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tl caption { text-align: start; font-size: 12.5px; color: var(--muted); padding: 0 0 8px; }
+.tl th { text-align: start; font-size: 11px; letter-spacing: .1em; color: var(--muted); font-weight: 600; padding: 0 8px 6px; border-bottom: 1px solid var(--line); }
+.tl td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tl tr:last-child td { border-bottom: 0; }
+.tl .when { white-space: nowrap; }
+.tl .when b { font-weight: 700; }
+.tl .when small { display: block; color: var(--muted); font-size: 11px; direction: ltr; text-align: end; }
+.tl tr.win-frozen td { background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(18, 49, 47, .04) 5px 6px); }
+.tl .gate-mark { color: var(--gate); font-weight: 700; }
+.tl .tentative-mark { color: var(--muted); font-size: 11px; }
+
+.win-row td { background: var(--frozen-soft); font-weight: 700; font-size: 12.5px; }
+.win-row td span { font-weight: 400; color: var(--muted); }
+
+/* ---------- قواعد ---------- */
+
+.rules { counter-reset: r; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rules li {
+  counter-increment: r; position: relative; padding-inline-start: 34px; font-size: 13.5px; color: var(--ink-2);
+}
+.rules li::before {
+  content: counter(r); position: absolute; inset-inline-start: 0; top: 3px;
+  width: 22px; height: 22px; border-radius: 6px; background: var(--ink); color: var(--paper);
+  display: grid; place-items: center; font-size: 11px; font-weight: 700;
+}
+
+/* ---------- پانویس ---------- */
+
+footer { border-top: 1px solid var(--line); background: var(--card); padding: 26px 0 40px; font-size: 12.5px; color: var(--muted); }
+footer .eco { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; }
+footer .eco a { color: var(--ink-2); text-decoration: none; }
+footer .eco a:hover { color: var(--accent); text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .season { flex-wrap: wrap; }
+  .seg { flex: 1 1 45%; }
+  .tl .when small { text-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .masthead nav, .season, .status, footer .eco { display: none; }
+  section { break-inside: avoid; border-top: 1px solid #ccc; }
+  .panel, .month { box-shadow: none; }
+  .day.has-ev, .day.is-gate, .day.is-frozen { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
