@@ -6,7 +6,7 @@
   "description": "تقویم فصلی برنامهٔ زند — پنجره‌های فعال و قفل‌شده، ساخته‌شده با TypeScript 7 و htmx 4",
   "scripts": {
     "build": "tsc && node .build/scripts/build.js",
-    "check": "tsc --noEmit && node .build/scripts/build.js --check",
+    "check": "tsc && node .build/scripts/build.js --check",
     "serve": "python3 -m http.server 8099 --directory docs"
   },
   "devDependencies": {
