@@ -5,13 +5,13 @@
   --card: #fffdf7;
   --ink: #12312f;
   --ink-2: #3c4f4a;
-  --muted: #77837a;
+  --muted: #66705f; /* ۴٫۸:۱ روی --paper — متن ۱۱px باید AA بماند */
   --line: #ded6c4;
   --accent: #0e6e5e;
   --accent-soft: #e2efe9;
   --gate: #a8431b;
   --gate-soft: #f7e5dc;
-  --frozen: #8d968f;
+  --frozen: #5f6862; /* ۵٫۳:۱ روی --paper و ۴٫۸:۱ روی --frozen-soft */
   --frozen-soft: #ece9e0;
   --radius: 14px;
   --shadow: 0 1px 0 var(--line), 0 12px 28px -22px rgba(18, 49, 47, 0.5);
