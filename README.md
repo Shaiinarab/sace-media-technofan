@@ -1,6 +1,6 @@
 # TechnoFan — issue archive, production plan, and the program calendar
 
-**Live page:** <https://shaiinarab.github.io/technofan/> — the calendar is the front door.
+**Live page:** <https://shaiinarab.github.io/zand-ce-media-technofan/> — the calendar is the front door.
 
 This repo has three things that belong together: the reproducible extraction of Issue 1,
 the draft of Issue 2, and the **season calendar** that governs when any of it can be made.

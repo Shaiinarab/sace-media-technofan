@@ -30,14 +30,14 @@ const DOCS = join(REPO, 'docs'); // ریشهٔ GitHub Pages
 const CHECK_ONLY = process.argv.includes('--check');
 
 const eco = [
-  ['Zand CE Hub', 'https://shaiinarab.github.io/zand-ce-association/'],
-  ['Workshop Zero', 'https://shaiinarab.github.io/workshop-zero/'],
-  ['Bootcraft', 'https://shaiinarab.github.io/bootcraft-workshops/'],
-  ['Web3 & DeFi', 'https://shaiinarab.github.io/web3-roadmap/'],
-  ['Zand Researcher', 'https://shaiinarab.github.io/zand-researcher/'],
-  ['CE English', 'https://shaiinarab.github.io/ce-english/'],
-  ['Quant', 'https://shaiinarab.github.io/Quant-roadmap/'],
-  ['FinTech', 'https://shaiinarab.github.io/Fintech-roadmap/'],
+  ['Zand CE Hub', 'https://shaiinarab.github.io/zand-ce-hub/'],
+  ['Workshop Zero', 'https://shaiinarab.github.io/zand-ce-event-workshop-zero/'],
+  ['Bootcraft', 'https://shaiinarab.github.io/zand-ce-event-bootcraft/'],
+  ['Web3 & DeFi', 'https://shaiinarab.github.io/zand-ce-event-web3/'],
+  ['Zand Researcher', 'https://shaiinarab.github.io/zand-ce-roadmap-research/'],
+  ['CE English', 'https://shaiinarab.github.io/zand-ce-course-technical-english/'],
+  ['Quant', 'https://shaiinarab.github.io/zand-ce-roadmap-quant/'],
+  ['FinTech', 'https://shaiinarab.github.io/zand-ce-roadmap-fintech/'],
 ] as const;
 
 const esc = (s: string): string =>
@@ -353,7 +353,7 @@ function renderIndex(data: CalendarData, wins: Resolved[]): string {
     <a href="#months">ماه‌ها</a>
     <a href="#timeline">تعهدها</a>
     <a href="#rules">قواعد</a>
-    <a href="https://github.com/Shaiinarab/technofan" target="_blank" rel="noreferrer">مخزن ↗</a>
+    <a href="https://github.com/Shaiinarab/zand-ce-media-technofan" target="_blank" rel="noreferrer">مخزن ↗</a>
   </nav>
 </div></header>
 
