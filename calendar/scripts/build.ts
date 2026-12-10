@@ -30,11 +30,12 @@ const DOCS = join(REPO, 'docs'); // ریشهٔ GitHub Pages
 const CHECK_ONLY = process.argv.includes('--check');
 
 const eco = [
-  ['Zand CE Hub', 'https://shaiinarab.github.io/sace-hub/'],
+  ['SACE Hub', 'https://shaiinarab.github.io/sace-hub/'],
   ['Workshop Zero', 'https://shaiinarab.github.io/sace-roadmap-everyday-ai/'],
-  ['Bootcraft', 'https://shaiinarab.github.io/sace-event-bootcraft/'],
+  ['Linux Roadmap', 'https://shaiinarab.github.io/sace-roadmap-linux/'],
+  ['Windows Roadmap', 'https://shaiinarab.github.io/sace-roadmap-windows/'],
   ['Web3 & DeFi', 'https://shaiinarab.github.io/sace-roadmap-web3/'],
-  ['Zand Researcher', 'https://shaiinarab.github.io/sace-roadmap-research/'],
+  ['Research', 'https://shaiinarab.github.io/sace-roadmap-research/'],
   ['CE English', 'https://shaiinarab.github.io/sace-course-technical-english/'],
   ['Quant', 'https://shaiinarab.github.io/sace-roadmap-quant/'],
   ['FinTech', 'https://shaiinarab.github.io/sace-roadmap-fintech/'],
