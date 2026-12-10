@@ -31,7 +31,7 @@ const CHECK_ONLY = process.argv.includes('--check');
 
 const eco = [
   ['SACE Hub', 'https://shaiinarab.github.io/sace-hub/'],
-  ['Workshop Zero', 'https://shaiinarab.github.io/sace-roadmap-everyday-ai/'],
+  ['Everyday AI', 'https://shaiinarab.github.io/sace-roadmap-everyday-ai/'],
   ['Linux Roadmap', 'https://shaiinarab.github.io/sace-roadmap-linux/'],
   ['Windows Roadmap', 'https://shaiinarab.github.io/sace-roadmap-windows/'],
   ['Web3 & DeFi', 'https://shaiinarab.github.io/sace-roadmap-web3/'],
