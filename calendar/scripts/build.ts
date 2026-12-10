@@ -33,7 +33,7 @@ const eco = [
   ['Zand CE Hub', 'https://shaiinarab.github.io/zand-ce-hub/'],
   ['Workshop Zero', 'https://shaiinarab.github.io/zand-ce-event-workshop-zero/'],
   ['Bootcraft', 'https://shaiinarab.github.io/zand-ce-event-bootcraft/'],
-  ['Web3 & DeFi', 'https://shaiinarab.github.io/zand-ce-event-web3/'],
+  ['Web3 & DeFi', 'https://shaiinarab.github.io/zand-ce-roadmap-web3/'],
   ['Zand Researcher', 'https://shaiinarab.github.io/zand-ce-roadmap-research/'],
   ['CE English', 'https://shaiinarab.github.io/zand-ce-course-technical-english/'],
   ['Quant', 'https://shaiinarab.github.io/zand-ce-roadmap-quant/'],
